@@ -1,0 +1,8 @@
+# Envío de datos a ThingSpeak mediante HTTP POST
+
+enviar_dato_thingspeak:
+  url: "https://api.thingspeak.com/update"
+  method: POST
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+  payload: "api_key=TLHS86WFMHVO4XG4&field1=VALOR_DEL_SENSOR"
