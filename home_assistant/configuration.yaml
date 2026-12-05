@@ -1,0 +1,8 @@
+# Configuración de Home Assistant
+# Integración con ThingSpeak mediante HTTP POST
+
+default_config:
+
+# El comando REST se encuentra definido
+# en rest_command.yaml
+rest_command: !include rest_command.yaml
