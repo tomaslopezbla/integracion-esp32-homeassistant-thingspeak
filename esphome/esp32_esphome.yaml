@@ -1,0 +1,41 @@
+
+
+esphome:
+  name: sensor-lluvia-iot
+  friendly_name: Sensor de Lluvia IoT
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: "IUE-WIFI"
+  password: "IUE-WIFI"
+
+  ap:
+    ssid: "Sensor-Lluvia-Respaldo"
+    password: "12345678"
+
+captive_portal:
+
+binary_sensor:
+  - platform: gpio
+    name: "Sensor de Lluvia"
+    id: sensor_lluvia
+    device_class: moisture
+    pin:
+      number: GPIO34
+      mode:
+        input: true
+      inverted: true
+    filters:
+      - delayed_on: 200ms
+      - delayed_off: 200ms
